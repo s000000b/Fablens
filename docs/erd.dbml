@@ -1,0 +1,161 @@
+// FabLens ERD (확정본 v2) — https://dbdiagram.io 에 붙여 넣어 수정 가능
+// 변경 이력: docs/erd-review.md 5장 변경 요청 + 6장 데이터 확인 결과(docs/data-check.md) 반영
+
+Enum failure_type {
+  "none"       [note: '정상 (원본 표기 소문자)']
+  "Center"
+  "Donut"
+  "Edge-Loc"
+  "Edge-Ring"
+  "Loc"
+  "Near-full"
+  "Random"
+  "Scratch"
+}
+
+Enum wafer_split {
+  "Training"
+  "Test"
+}
+
+// ---------------------------------------------------------------- accounts
+Table accounts_user {
+  id int [pk]
+  username varchar(150) [unique]
+  password varchar
+  nickname varchar(30) [note: 'blank 허용']
+  bio text [note: 'blank 허용']
+  Note: 'AbstractUser 상속. AUTH_USER_MODEL = "accounts.User" 를 첫 migrate 전에 설정'
+}
+
+Table accounts_user_interest_steps {
+  user_id int [ref: > accounts_user.id, delete: cascade]
+  processstep_id int [ref: > fab_processstep.id, delete: cascade]
+  Note: 'User.interest_steps M:N (blank 허용) — 추천 콜드스타트'
+}
+
+Table accounts_user_followings {
+  from_user_id int [ref: > accounts_user.id, delete: cascade]
+  to_user_id int [ref: > accounts_user.id, delete: cascade]
+  Note: 'User.followings M:N self, symmetrical=False, related_name="followers"'
+}
+
+// ---------------------------------------------------------------- fab
+Table fab_processstep {
+  id int [pk]
+  code varchar(20) [unique]
+  name varchar(30) [note: '포토/식각/증착/CMP/이온주입/세정/기타']
+  description text
+}
+
+Table fab_lot {
+  id int [pk]
+  lot_name varchar(20) [unique, note: '원본 lotName, 실측 최대 8자']
+  wafer_count int
+  avg_yield float [note: '0~1, 적재 시 계산']
+}
+
+Table fab_wafer {
+  id int [pk]
+  lot_id int [ref: > fab_lot.id, delete: cascade]
+  wafer_index smallint [note: '원본 waferIndex, 실측 1~25']
+  die_size int
+  map_data json [note: '2D 배열: 0=빈 영역, 1=정상, 2=불량 (실측 확인)']
+  height smallint [note: '실측 6~300']
+  width smallint [note: '실측 3~205']
+  failure_type failure_type [note: '라벨 있는 웨이퍼만 적재']
+  split wafer_split [note: '원본 컬럼명 trianTestLabel(철자 오류)에서 읽음']
+  yield_rate float [note: '0~1, 정상 ÷ (정상 + 불량)']
+  defect_count int
+  feature_vector json [note: '41차원: 5링×8섹터 불량 밀도 + 전체 불량률 (Day 2~3)']
+
+  indexes {
+    (lot_id, wafer_index) [unique, name: 'uniq_wafer_lot_index']
+    failure_type [name: 'idx_wafer_failure_type']
+    yield_rate [name: 'idx_wafer_yield']
+  }
+}
+
+Table fab_wafer_bookmarked_by {
+  wafer_id int [ref: > fab_wafer.id, delete: cascade]
+  user_id int [ref: > accounts_user.id, delete: cascade]
+  Note: '선택 기능 FR-08'
+}
+
+// ---------------------------------------------------------------- analytics (WM-811K와 독립)
+Table analytics_secomsample {
+  id int [pk]
+  sample_no int [unique, note: '원본 행 순서 1~1,567']
+  measured_at datetime [note: '라벨 파일 "일/월/년 시:분:초"']
+  is_fail bool [note: '라벨 1이면 True, -1이면 False']
+  features json [note: '590개 값, 결측은 null']
+  Note: 'Wafer·Lot·ProcessStep과 FK 연결 금지'
+}
+
+Table analytics_processvariable {
+  id int [pk]
+  index smallint [unique, note: '0~589, 의미는 익명화']
+  missing_rate float
+  is_constant bool [note: '분산 0 여부 (실측 116개)']
+  mean float
+  std float
+  ucl float [note: 'Pass 샘플 평균 + 3σ']
+  lcl float [note: 'Pass 샘플 평균 - 3σ']
+  importance float
+  is_selected bool [note: '결측 50% 이하·분산>0인 446개 중 중요도 상위 20']
+}
+
+// ---------------------------------------------------------------- community
+Table community_casereport {
+  id int [pk]
+  author_id int [ref: > accounts_user.id, delete: cascade]
+  wafer_id int [null, ref: > fab_wafer.id, delete: set null]
+  process_step_id int [null, ref: > fab_processstep.id, delete: set null]
+  failure_type failure_type [null, note: 'wafer가 있으면 wafer.failure_type과 같아야 함 (Serializer 검증)']
+  title varchar(100)
+  symptom text
+  analysis text
+  root_cause text
+  action text
+  result text
+  view_count int [default: 0]
+  created_at datetime
+  updated_at datetime
+}
+
+Table community_casereport_like_users {
+  casereport_id int [ref: > community_casereport.id, delete: cascade]
+  user_id int [ref: > accounts_user.id, delete: cascade]
+  Note: 'related_name="liked_reports"'
+}
+
+Table community_casereport_bookmark_users {
+  casereport_id int [ref: > community_casereport.id, delete: cascade]
+  user_id int [ref: > accounts_user.id, delete: cascade]
+  Note: 'related_name="bookmarked_reports"'
+}
+
+Table community_comment {
+  id int [pk]
+  report_id int [ref: > community_casereport.id, delete: cascade]
+  author_id int [ref: > accounts_user.id, delete: cascade]
+  content text
+  created_at datetime
+}
+
+// ---------------------------------------------------------------- ai_assist
+Table ai_assist_aireport {
+  id int [pk]
+  wafer_id int [ref: > fab_wafer.id, delete: cascade]
+  requested_by_id int [null, ref: > accounts_user.id, delete: set null]
+  prompt_version varchar(10)
+  input_snapshot json
+  output json [note: '스키마 검증 통과한 결과만 저장']
+  model_name varchar(50)
+  total_tokens int
+  created_at datetime
+
+  indexes {
+    (wafer_id, prompt_version, created_at) [name: 'idx_aireport_cache']
+  }
+}

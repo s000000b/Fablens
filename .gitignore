@@ -1,0 +1,13 @@
+.env
+*.sqlite3
+__pycache__/
+node_modules/
+dist/
+venv/
+.venv/
+data_pipeline/raw/
+*.pkl
+.DS_Store
+.idea/
+.vscode/
+!backend/db.sqlite3

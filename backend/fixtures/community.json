@@ -1,0 +1,217 @@
+[
+{
+ "model": "community.casereport",
+ "pk": 1,
+ "fields": {
+  "author": 3,
+  "wafer": 154,
+  "process_step": 4,
+  "failure_type": "Edge-Ring",
+  "title": "[예시] Edge-Ring 불량 - CMP 리테이너 링 마모 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n같은 로트의 여러 웨이퍼에서 가장자리 링 형태 불량이 반복됨.",
+  "analysis": "링 영역(최외곽 1~2 링) 결함 밀도가 중심부보다 뚜렷하게 높음. 유사 웨이퍼 검색 결과도 대부분 Edge-Ring.",
+  "root_cause": "CMP 리테이너 링 또는 패드 가장자리 마모로 외곽 연마량이 달라졌다는 가설.",
+  "action": "패드·리테이너 링 사용 시간 확인, 교체 후 같은 레시피로 재연마.",
+  "result": "교체 후 다음 로트에서 외곽 결함 밀도 감소 여부 확인 예정.",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.463Z",
+  "updated_at": "2026-12-21T01:57:30.463Z",
+  "like_users": [
+   1,
+   2
+  ],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 2,
+ "fields": {
+  "author": 2,
+  "wafer": 509,
+  "process_step": 3,
+  "failure_type": "Center",
+  "title": "[예시] Center 불량 - 증착 두께 중앙 편차 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n웨이퍼 중앙부에 결함이 몰린 패턴이 특정 장비 처리분에서 확인됨.",
+  "analysis": "중심 링 결함 밀도가 높고 외곽은 낮음. 해당 로트들의 공통 장비를 비교함.",
+  "root_cause": "증착 시 가스 분포 또는 샤워헤드 상태로 중앙 두께가 달라졌다는 가설.",
+  "action": "샤워헤드 점검, 두께 맵 측정 후 레시피 유량 조정 검토.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.463Z",
+  "updated_at": "2026-12-21T01:57:30.463Z",
+  "like_users": [
+   1
+  ],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 3,
+ "fields": {
+  "author": 3,
+  "wafer": 722,
+  "process_step": 4,
+  "failure_type": "Scratch",
+  "title": "[예시] Scratch 불량 - 슬러리 응집 입자 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n선 형태 결함이 무작위 방향으로 나타남.",
+  "analysis": "특정 영역에 몰리지 않고 선형으로 이어짐. 같은 시간대 CMP 처리분에서 집중.",
+  "root_cause": "슬러리 응집 입자나 패드 컨디셔너 이물에 의한 긁힘 가설.",
+  "action": "슬러리 필터 교체, 컨디셔너 디스크 점검.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [
+   2
+  ],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 4,
+ "fields": {
+  "author": 1,
+  "wafer": 570,
+  "process_step": 2,
+  "failure_type": "Donut",
+  "title": "[예시] Donut 불량 - 식각 플라즈마 분포 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n중심과 가장자리 사이 중간 링에 결함이 모임.",
+  "analysis": "중간 반경 링의 결함 밀도만 높고, 중심·외곽은 상대적으로 낮음.",
+  "root_cause": "식각 챔버 플라즈마 밀도가 반경 방향으로 고르지 않다는 가설.",
+  "action": "챔버 클리닝 주기 확인, 식각률 맵 측정.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 5,
+ "fields": {
+  "author": 1,
+  "wafer": 294,
+  "process_step": 1,
+  "failure_type": "Edge-Loc",
+  "title": "[예시] Edge-Loc 불량 - 노광 시 가장자리 초점 이상 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n가장자리 한쪽 영역에만 결함이 몰림.",
+  "analysis": "외곽 링 중 특정 섹터만 결함 밀도가 높음. 방향이 로트마다 비슷함.",
+  "root_cause": "웨이퍼 척 오염이나 평탄도 문제로 가장자리 일부 초점이 맞지 않았다는 가설.",
+  "action": "척 클리닝, 가장자리 포커스 측정.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 6,
+ "fields": {
+  "author": 2,
+  "wafer": 254,
+  "process_step": 6,
+  "failure_type": "Loc",
+  "title": "[예시] Loc 불량 - 국부 파티클 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n웨이퍼 안쪽 한 곳에 결함이 뭉쳐 있음.",
+  "analysis": "특정 섹터 한 곳만 결함 밀도가 높고, 위치가 웨이퍼마다 다름.",
+  "root_cause": "세정 후 남은 국부 파티클 가설.",
+  "action": "세정 후 파티클 검사 강화, 린스 조건 확인.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 7,
+ "fields": {
+  "author": 3,
+  "wafer": 108,
+  "process_step": 7,
+  "failure_type": "Random",
+  "title": "[예시] Random 불량 - 환경 파티클 증가 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n웨이퍼 전체에 결함이 흩어져 있음.",
+  "analysis": "특정 링·섹터에 몰리지 않음. 같은 기간 여러 로트에서 나타남.",
+  "root_cause": "클린룸 환경 또는 이송 중 파티클 증가 가설.",
+  "action": "해당 기간 파티클 모니터링 기록 확인.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.casereport",
+ "pk": 8,
+ "fields": {
+  "author": 3,
+  "wafer": 724,
+  "process_step": 7,
+  "failure_type": "Near-full",
+  "title": "[예시] Near-full 불량 - 공정 누락 의심",
+  "symptom": "※ AI 초안 기반 예시 사례입니다. 실제 라인 데이터가 아닙니다.\n웨이퍼 거의 전체가 불량으로 판정됨.",
+  "analysis": "전 영역 결함 밀도가 매우 높음. 같은 로트의 다른 웨이퍼는 정상.",
+  "root_cause": "해당 웨이퍼만 공정 단계가 누락되었거나 잘못된 레시피로 처리되었다는 가설.",
+  "action": "이력(트래킹) 기록에서 처리 단계 확인.",
+  "result": "",
+  "view_count": 0,
+  "created_at": "2026-12-21T01:57:30.475Z",
+  "updated_at": "2026-12-21T01:57:30.475Z",
+  "like_users": [],
+  "bookmark_users": []
+ }
+},
+{
+ "model": "community.comment",
+ "pk": 1,
+ "fields": {
+  "report": 1,
+  "author": 2,
+  "content": "링 교체 주기 기준이 있나요? 저희도 비슷한 패턴을 봤어요.",
+  "created_at": "2026-12-21T01:57:30.475Z"
+ }
+},
+{
+ "model": "community.comment",
+ "pk": 2,
+ "fields": {
+  "report": 1,
+  "author": 1,
+  "content": "교체 후 결과 나오면 공유 부탁드려요.",
+  "created_at": "2026-12-21T01:57:30.475Z"
+ }
+},
+{
+ "model": "community.comment",
+ "pk": 3,
+ "fields": {
+  "report": 3,
+  "author": 1,
+  "content": "같은 슬러리 배치를 쓴 다른 장비도 확인해 보면 좋겠습니다.",
+  "created_at": "2026-12-21T01:57:30.475Z"
+ }
+},
+{
+ "model": "community.comment",
+ "pk": 4,
+ "fields": {
+  "report": 4,
+  "author": 3,
+  "content": "CMP 쪽 문제는 아닌지 같이 확인해 볼게요.",
+  "created_at": "2026-12-21T01:57:30.475Z"
+ }
+}
+]

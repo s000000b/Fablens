@@ -1,0 +1,107 @@
+[
+{
+ "model": "accounts.user",
+ "pk": 1,
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$NCi2yY5opF7aB3ZcRFmc9h$/fAaQd6y1n7dIdcAli7xaLTThC1r4k2zT8ulfgxrgJQ=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "demo_cmp",
+  "first_name": "",
+  "last_name": "",
+  "email": "",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-21T01:57:29.458Z",
+  "nickname": "CMP 엔지니어",
+  "bio": "",
+  "avatar_image": "",
+  "avatar": "Center",
+  "affiliation_type": "",
+  "affiliation": "",
+  "role": "",
+  "experience": "",
+  "interest_patterns": [],
+  "show_affiliation": false,
+  "show_experience": false,
+  "show_interests": false,
+  "groups": [],
+  "user_permissions": [],
+  "interest_steps": [
+   4,
+   6
+  ],
+  "followings": []
+ }
+},
+{
+ "model": "accounts.user",
+ "pk": 2,
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$yWzFpuGQjZ3LOLmrKwF0eE$y2EpMJRJ6VlhNJ9sLDN87L6oGveENBC5kaPM6d2kP7Y=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "demo_etch",
+  "first_name": "",
+  "last_name": "",
+  "email": "",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-21T01:57:29.802Z",
+  "nickname": "식각 엔지니어",
+  "bio": "",
+  "avatar_image": "",
+  "avatar": "Center",
+  "affiliation_type": "",
+  "affiliation": "",
+  "role": "",
+  "experience": "",
+  "interest_patterns": [],
+  "show_affiliation": false,
+  "show_experience": false,
+  "show_interests": false,
+  "groups": [],
+  "user_permissions": [],
+  "interest_steps": [
+   1,
+   2
+  ],
+  "followings": []
+ }
+},
+{
+ "model": "accounts.user",
+ "pk": 3,
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$EsL7K4jKfxI7OznRDcA4Sf$32IrFjaZ9PCV00pyxP3wZaJXv4PuxDp7DcMczJv4xeI=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "demo_yield",
+  "first_name": "",
+  "last_name": "",
+  "email": "",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-21T01:57:30.125Z",
+  "nickname": "수율 분석 담당",
+  "bio": "",
+  "avatar_image": "",
+  "avatar": "Center",
+  "affiliation_type": "",
+  "affiliation": "",
+  "role": "",
+  "experience": "",
+  "interest_patterns": [],
+  "show_affiliation": false,
+  "show_experience": false,
+  "show_interests": false,
+  "groups": [],
+  "user_permissions": [],
+  "interest_steps": [
+   3,
+   5
+  ],
+  "followings": []
+ }
+}
+]
